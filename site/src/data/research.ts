@@ -24,6 +24,23 @@ export const pillars: {
   note?: string;
 }[] = [
   {
+    id: 'interpretability',
+    short: 'Interpretability and neural computation',
+    name: 'Interpretability and neural computation',
+    teaser: 'How do biological and artificial networks compute?',
+    question:
+      'How do we mathematically describe computation inside a neural network, whether biological or artificial?',
+    summary:
+      'What are the right mathematical abstractions, decompositions, and tools for post-hoc understanding of trained neural networks—biological or artificial? How can we connect notions of sparsity and symmetry to the messy world inside a neural network? What does this imply about intelligent systems, including us?',
+    more: [],
+    topics: [
+      { key: 'representation', label: 'sparse coding' },
+      { key: 'vision', label: 'vision science' },
+      { key: 'neuro-data', label: 'neural data' },
+      { key: 'neuro-theory', label: 'theoretical neuroscience' },
+    ],
+  },
+  {
     id: 'learning-mechanics',
     short: 'Learning mechanics',
     name: 'Learning mechanics',
@@ -51,23 +68,6 @@ export const pillars: {
     topics: [
       { key: 'learning-mech', label: 'learning mechanics' },
       { key: 'neuromorphic', label: 'neuromorphic computing' },
-    ],
-  },
-  {
-    id: 'interpretability',
-    short: 'Interpretability and neural computation',
-    name: 'Interpretability and neural computation',
-    teaser: 'How do biological and artificial networks compute?',
-    question:
-      'How do we mathematically describe computation inside a neural network, whether biological or artificial?',
-    summary:
-      'What are the right mathematical abstractions, decompositions, and tools for post-hoc understanding of trained neural networks—biological or artificial? How can we connect notions of sparsity and symmetry to the messy world inside a neural network? What does this imply about intelligent systems, including us?',
-    more: [],
-    topics: [
-      { key: 'representation', label: 'sparse coding' },
-      { key: 'vision', label: 'vision science' },
-      { key: 'neuro-data', label: 'neural data' },
-      { key: 'neuro-theory', label: 'theoretical neuroscience' },
     ],
   },
   {
