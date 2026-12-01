@@ -46,6 +46,7 @@ type Job = {
   pr?: { number: number; url: string };
   summary?: string; // what the agent says it changed
   mergeSha?: string; // the commit on main once published, for Undo
+  dismissed?: boolean; // "[no more bot]": ignore this thread until someone @mentions the bot again
 };
 
 // --- Job records (state/jobs.json), keyed by "channel:threadTs" ---
@@ -126,26 +127,48 @@ type SlackFile = { name?: string; mimetype?: string; url_private_download?: stri
 
 app.event('app_mention', async ({ event, client, context: ctx }) => {
   const text = event.text.replaceAll(`<@${ctx.botUserId}>`, '').trim();
-  handle(client, { ...(event as unknown as Incoming), text });
+  handle(client, { ...(event as unknown as Incoming), text }, true);
 });
 
 app.message(async ({ message, client, context: ctx }) => {
   const m = message as unknown as Incoming & { channel_type?: string; subtype?: string; bot_id?: string };
   if (m.bot_id || (m.subtype && m.subtype !== 'file_share')) return;
-  if (m.channel_type === 'im') return handle(client, m);
+  if (m.channel_type === 'im') {
+    // DMs don't send app_mention events, so an @mention here is how a dismissed DM thread is summoned back.
+    const mention = `<@${ctx.botUserId}>`;
+    const mentioned = !!m.text?.includes(mention);
+    return handle(client, mentioned ? { ...m, text: m.text.replaceAll(mention, '').trim() } : m, mentioned);
+  }
   // In channels: replies in a thread with a request in progress, without needing an @mention. Messages that do
   // mention the bot arrive as app_mention events (above), so skip them here to avoid answering twice.
   const job = m.thread_ts ? jobs[`${m.channel}:${m.thread_ts}`] : undefined;
-  if (job && ACTIVE.has(job.status) && !m.text?.includes(`<@${ctx.botUserId}>`)) handle(client, m);
+  if (job && ACTIVE.has(job.status) && !m.text?.includes(`<@${ctx.botUserId}>`)) handle(client, m, false);
 });
 
 // "[no bot reply]" anywhere in a message lets people talk in a bot thread without the bot answering (or seeing it).
 const NO_REPLY = /\[\s*no[\s-]*bot[\s-]*reply\s*\]/i;
+// "[no more bot]" dismisses the bot from a thread: it ignores the thread until someone @mentions it there again.
+const NO_MORE = /\[\s*no[\s-]*more[\s-]*bots?\s*\]/i;
 
-function handle(client: WebClient, m: Incoming) {
+/** `mentioned`: the message @mentions the bot, which summons it back to a thread it was dismissed from. */
+function handle(client: WebClient, m: Incoming, mentioned: boolean) {
   if (!m.text?.trim() && !m.files?.length) return;
-  if (NO_REPLY.test(m.text ?? '')) return;
   const threadTs = m.thread_ts ?? m.ts;
+  const job = jobs[`${m.channel}:${threadTs}`];
+  if (NO_MORE.test(m.text ?? '')) {
+    if (job && !job.dismissed) {
+      job.dismissed = true;
+      saveJobs();
+      react(client, m, 'wave');
+    }
+    return;
+  }
+  if (NO_REPLY.test(m.text ?? '')) return;
+  if (job?.dismissed) {
+    if (!mentioned) return;
+    job.dismissed = false;
+    saveJobs();
+  }
   if (pending > 0) {
     client.chat.postMessage({ channel: m.channel, thread_ts: threadTs, text: "Got it. I'm finishing another request first; this one is next." });
   }
