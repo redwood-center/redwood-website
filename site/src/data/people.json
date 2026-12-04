@@ -320,6 +320,17 @@
   "photo": "media/people/Dennis_Perez_headshot_2025-300x350.jpeg"
  },
  {
+  "slug": "aditya-rao",
+  "name": "Aditya Rao",
+  "group": "Students",
+  "order": 999,
+  "title": "PhD Student",
+  "affiliation": "Neuroscience",
+  "labs": [],
+  "website": null,
+  "photo": "media/people/headshot_new.png"
+ },
+ {
   "slug": "eduardo-sandoval",
   "name": "Eduardo Sandoval",
   "group": "Students",
