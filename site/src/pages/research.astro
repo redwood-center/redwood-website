@@ -13,16 +13,16 @@ import { url } from '../lib/url';
 
   <section class="section" aria-labelledby="pillars-title">
     <div class="wrap">
-      <h2 id="pillars-title">Research pillars</h2>
-      <p class="pillars-intro">The Redwood Center's research agenda has five interrelated pillars.</p>
+      <h2 id="pillars-title">Research areas</h2>
+      <p class="pillars-intro">The sections below describe some of our past and current work.</p>
       <ol class="pillars">
         {pillars.map((p, i) => (
           <li id={p.id}>
             <span class="num" aria-hidden="true">{i + 1}</span>
             <div>
               <h3>{p.name}</h3>
-              <p class="question">{p.question}</p>
-              <p class="summary" set:html={p.summary} />
+              <p class="question">{p.tagline}</p>
+              {p.summary.map((html) => <p class="summary" set:html={html} />)}
               {(p.more.length > 0 || p.topics.length > 0) && (
                 <p class="more">
                   Read more: {p.more.map((m, j) => <>{j > 0 && ', '}<a href={m.url}>{m.label}</a></>)}
@@ -34,7 +34,6 @@ import { url } from '../lib/url';
                   )}
                 </p>
               )}
-              {p.note && <p class="more" set:html={p.note} />}
             </div>
           </li>
         ))}
@@ -98,6 +97,7 @@ import { url } from '../lib/url';
     color: var(--text);
     max-width: 54rem; /* same right edge as the question above */
   }
+  .summary + .summary { margin-top: 0.75rem; }
   .more { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--slate); }
   .pillars li:target h3 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
 

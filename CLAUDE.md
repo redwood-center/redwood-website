@@ -36,7 +36,7 @@ not code. Keep changes as small as the request allows, and match the surrounding
   `site/src/content/blog/widgets/` (no `.md` or `.mdx` files there, or they become posts). Math is `$...$` or
   `$$...$$` (KaTeX); footnotes (`[^label]`) show as margin notes. Plugins for both are in
   `site/src/lib/markdown.mjs`.
-- **Research pillars** (Research page and homepage): `site/src/data/research.ts`.
+- **Research areas** (Research page and homepage): `site/src/data/research.ts`.
 - **Page text**: `site/src/pages/*.astro` (home is `index.astro`); header and footer in `site/src/components/`.
 - `site/src/data/news.json` exists but isn't shown on the site.
 
