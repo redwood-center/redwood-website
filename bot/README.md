@@ -16,7 +16,6 @@ Anyone in the Redwood Slack can DM it, or @mention it in a channel. Each Slack t
    Merge to main (only on requests from people with merge access, `config.json` → `approved`: opens the pull request
    if needed and merges it, and the site redeploys) and Discard. Each button gets a reply in the thread: the pull
    request, the merged commit, a link to the deploy. An Undo button reverts a merged change, through a preview.
-   `everyoneCanPublishUntil` in `config.json` gives everyone merge access until that time (a trial period).
 
 The agent can also read the site's git history (read-only `git log`/`git show` tools, `src/history.ts`) and the
 public web (`src/web.ts`: read a page, download an image into `site/public/media/`), e.g. "use the headshot on her
