@@ -1207,5 +1207,18 @@
   "labs": [],
   "website": "https://theloniouscoop.dev/",
   "photo": "media/people/thelonious-cooper.jpg"
+ },
+ {
+  "group": "Students",
+  "order": 999,
+  "affiliation": "Computer Science",
+  "slug": "alex-zhang",
+  "name": "Alex Zhang",
+  "title": "Undergraduate",
+  "labs": [
+   "Olshausen Lab"
+  ],
+  "website": "https://alex-zhekai-zhang.github.io/",
+  "photo": "media/people/img_8228.jpg"
  }
 ]
