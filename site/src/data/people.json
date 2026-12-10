@@ -96,15 +96,10 @@
  {
   "slug": "alex-belsten",
   "name": "Alexander Belsten",
-  "group": "Students",
-  "order": 7,
-  "title": "PhD Student",
-  "affiliation": "Vision Science",
-  "labs": [
-   "Olshausen Lab"
-  ],
-  "website": "https://belsten.github.io",
-  "photo": "media/people/Alexander_Belsten_profile_pic-300x350.jpg"
+  "group": "Alumni",
+  "order": 999,
+  "current_affiliation": "Institute for Advanced Study",
+  "website": "https://belsten.github.io"
  },
  {
   "slug": "dasheng-bi",
