@@ -63,6 +63,19 @@ import { url } from '../lib/url';
     </div>
   </section>
 
+  <section class="postdoc-call" aria-labelledby="postdoc-call-title">
+    <div class="wrap">
+      <div class="postdoc-call-inner">
+        <h2 id="postdoc-call-title">Call for two postdoctoral scholars</h2>
+        <p>
+          The Redwood Center is hiring two postdoctoral fellows to study the science of artificial and natural
+          intelligence. Appointments are fully funded for two years with start dates as early as January 2027. See the
+          call and apply <a href={url('work-here/#postdocs')}>here</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
   {upcoming.length > 0 && (
     <section class="section section--wash" aria-labelledby="seminars-title">
       <div class="wrap">
@@ -114,6 +127,26 @@ import { url } from '../lib/url';
     .intro-graphics { grid-template-columns: minmax(0, 1fr); }
     .intro-graphic { max-width: 30rem; }
   }
+
+  /* The postdoc call: a dark band under the research areas (the seminars below are on the pale wash), linking to
+     the call on Work here (which opens it). */
+  .postdoc-call {
+    background: var(--brand);
+    color: #fff;
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .postdoc-call-inner { border-left: 4px solid var(--gold); padding-left: clamp(1rem, 2.5vw, 1.75rem); }
+  .postdoc-call h2 { color: #fff; font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; }
+  .postdoc-call p {
+    margin-top: 0.85rem;
+    max-width: 60rem;
+    font-family: var(--serif);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.55;
+  }
+  .postdoc-call a { color: #fff; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  .postdoc-call a:hover { text-decoration-thickness: 3px; }
+  .postdoc-call a:focus-visible { outline-color: #fff; }
 
   /* Research: second hero-scale block; text lives in src/data/research.ts. */
   .research { padding-block: clamp(3.5rem, 9vw, 7rem); }
