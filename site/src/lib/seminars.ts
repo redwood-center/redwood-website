@@ -41,6 +41,9 @@ function inline(text: string) {
 export const abstractParagraphs = (s: Seminar) =>
   (s.summary ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map(inline);
 
+/** The location as HTML (escaped text, with [text](url) links). */
+export const locationHtml = (s: Seminar) => inline(s.location ?? '');
+
 /** The abstract's first paragraph as plain text, cut at a word near `limit` characters. */
 export function abstractExcerpt(s: Seminar, limit = 320) {
   const first = (s.summary ?? '').split(/\n\s*\n/)[0].replace(/\[([^\]]+)\]\(\S+?\)/g, '$1').replace(/\s+/g, ' ').trim();

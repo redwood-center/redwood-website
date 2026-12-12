@@ -1,5 +1,5 @@
 ---
-import { abstractExcerpt, seminarUrl, type Seminar } from '../lib/seminars';
+import { abstractExcerpt, locationHtml, seminarUrl, type Seminar } from '../lib/seminars';
 import { formatShort, weekday } from '../lib/url';
 
 interface Props {
@@ -21,7 +21,7 @@ const { seminars, showSummary = false } = Astro.props;
       <div class="what">
         <h3><a href={seminarUrl(s)}>{s.title}</a></h3>
         <p class="speaker">{s.speaker}{s.affiliation && <span class="affil">, {s.affiliation}</span>}</p>
-        {s.location && <p class="where">{s.location}</p>}
+        {s.location && <p class="where" set:html={`Location: ${locationHtml(s)}`} />}
         {showSummary && s.summary && <p class="summary">{abstractExcerpt(s)}</p>}
       </div>
     </li>
@@ -46,7 +46,7 @@ const { seminars, showSummary = false } = Astro.props;
     line-height: 1.1;
   }
   .meta { display: block; color: var(--slate); font-size: 0.9375rem; margin-top: 0.2rem; }
-  h3 { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; max-width: 46ch; }
+  h3 { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.01em; }
   h3 a { text-decoration: none; }
   h3 a:hover { text-decoration: underline; }
   .speaker { margin-top: 0.35rem; font-weight: 600; }
@@ -56,7 +56,6 @@ const { seminars, showSummary = false } = Astro.props;
     margin-top: 0.75rem;
     font-family: var(--serif);
     line-height: 1.6;
-    max-width: var(--measure);
   }
   @media (max-width: 640px) {
     li { grid-template-columns: minmax(0, 1fr); }
