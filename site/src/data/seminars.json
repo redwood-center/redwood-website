@@ -11,6 +11,17 @@
   "summary": "To be announced.\n\nTo request the Zoom link send an email to jteeters@berkeley.edu. Also indicate if you would like to be added to the Redwood Seminar mailing list."
  },
  {
+  "slug": "eslam-abdelaleem-dec-2026",
+  "title": "The search for lost information: where does a neuron’s predictability go?",
+  "speaker": "Eslam Abdelaleem",
+  "affiliation": "Georgia Institute of Technology",
+  "date": "2026-12-16",
+  "time": "12:00pm",
+  "location": "Warren Hall room 205A and [Zoom](https://berkeley.zoom.us/j/92645313112)",
+  "recording_url": null,
+  "summary": "From mice to humans, neurons in higher cortical areas integrate their inputs over longer times, so their activity has a longer memory. Such activity should be easier to predict from its own past. Yet in the mouse visual cortex, single neurons in higher areas are less predictable from their own past. Did these areas remove what is predictable, as the theory of efficient coding states, or did the predictability move to where we do not measure?\n\nTelling these apart needs a theory of the measurement itself, because predictability is usually measured only for the next moment and from one neuron or a few. In an exactly solvable model of neural populations, we show that a longer memory can lower a neuron’s predictability over the next moment but not over its whole future. The model also shows that predicting from groups of neurons tells whether the predictability moved to other neurons. Thus, in order to say where the predictability went, we need estimates of information in potentially thousands of dimensions, a historically impossible endeavor, as classical estimators struggle beyond about roughly ten dimensions.\n\nWe found a way past this limit on a not-so-short detour through machine learning. When we built deep versions of the information bottleneck for high dimensional datasets, the hardest term turned out to be the information that two variables share, the quantity that our measurements need. We show that indeed we can estimate information in thousands of dimensions with neural networks and a protocol adapted for finite data. We first show that our estimators recover the model’s exact values. Then, in a first analysis of Allen Neuropixels recordings, neurons in the anteromedial higher visual area are slightly less predictable than those in the primary visual cortex over the next moment but more predictable over their whole future. This result suggests that at least part of the predictability that seemed lost moved further ahead in time. Aside from the predictability problem, the new class of estimators opens a door to information-theoretic analyses at the scale of modern neuroscience and beyond."
+ },
+ {
   "slug": "jeff-hawkins-nov-2026",
   "title": "How the Brain Understands the World - Implications for AI and robotics",
   "speaker": "Jeff Hawkins",

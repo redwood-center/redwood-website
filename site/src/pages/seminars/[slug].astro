@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { abstractExcerpt, abstractParagraphs, seminars, type Seminar } from '../../lib/seminars';
+import { abstractExcerpt, abstractParagraphs, locationHtml, seminars, type Seminar } from '../../lib/seminars';
 import { formatDate, url, weekday } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -24,7 +24,7 @@ const paragraphs = abstractParagraphs(s);
       {s.location && (
         <div>
           <dt>Where</dt>
-          <dd>{s.location}</dd>
+          <dd set:html={locationHtml(s)} />
         </div>
       )}
       {s.recording_url && (
