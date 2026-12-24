@@ -1,5 +1,41 @@
 {
- "749bf7402d0cb7f76103f90ffb0363277c066885": {
+ "8e2b88b082c1d1f8be166e56f5d727e5fdbe6e49": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "1cffe4b9b0f425d77587d86c448687333828d50d": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "ab19e1244f9038f65dac4da1622a6bdf4d48627d": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "221866cd541c11257a1cca290b2c592a5057dd8d": {
+  "status": "in",
+  "why": "Claude's call"
+ },
+ "a3083eb0bf2fb9df9fc2b246f9ac5bd217d96cbd": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "4bbec8f5550ddfa0bcf5255f5ecd43f20b1d92cc": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "bbf5d69fcb5d322a54376bb3274975732bd13eb5": {
+  "status": "in",
+  "why": "Claude's call"
+ },
+ "71165fcf8f2e0f972b643010d543c3bd6a54eafb": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "2d1668fb58a4b9da30ada8f19a6a0192138e6b13": {
+  "status": "in",
+  "why": "Claude's call"
+ },
+ "2aac3bd235b7e2c337ebba40bfc7e8fad3051e45": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
@@ -14,10 +50,6 @@
  "7d739bcc66a35a6e3f2b9fbfaa23c1096b303575": {
   "status": "in",
   "why": "2+ Redwood authors"
- },
- "2d1668fb58a4b9da30ada8f19a6a0192138e6b13": {
-  "status": "in",
-  "why": "Claude's call"
  },
  "359cb0d7e56a06eb9dd00fc0c0718682d525dcc5": {
   "status": "in",
@@ -107,7 +139,11 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "ab19e1244f9038f65dac4da1622a6bdf4d48627d": {
+ "749bf7402d0cb7f76103f90ffb0363277c066885": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "1b65e4db7c2710f4d3246e98dccb428e5522745e": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
@@ -131,10 +167,6 @@
   "status": "in",
   "why": "Claude's call"
  },
- "5fcbd44fd09f681e73437e6816bed7865f167148": {
-  "status": "in",
-  "why": "2+ Redwood authors"
- },
  "edc0dfaf09eb87c4c71ada59c3f287d24d32c43a": {
   "status": "in",
   "why": "Claude's call"
@@ -148,10 +180,6 @@
   "why": "2+ Redwood authors"
  },
  "d38e83d111c14e4ea2defbff339bf5390e9fd164": {
-  "status": "in",
-  "why": "2+ Redwood authors"
- },
- "4bbec8f5550ddfa0bcf5255f5ecd43f20b1d92cc": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
@@ -170,10 +198,6 @@
  "ed08ed3cdd7aa8f283fb6d22bdb860b99814ffa9": {
   "status": "in",
   "why": "2+ Redwood authors"
- },
- "0fd928fc64be0bf7c8a5f833197cd76ebe13bb33": {
-  "status": "out",
-  "why": "a different Daniel Kunin"
  },
  "21c98250b804614ed94ed62634d2d870581dd3ae": {
   "status": "in",
@@ -235,11 +259,11 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "09e06e7d0c8eb23188b33af09cffd1d66d2012fe": {
+ "0773556ce93bacb36f05b0912ebe6dd2a6869535": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "0773556ce93bacb36f05b0912ebe6dd2a6869535": {
+ "09e06e7d0c8eb23188b33af09cffd1d66d2012fe": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
@@ -317,7 +341,7 @@
  },
  "782d400ba7aac6ccb2d4b6d3cadbf4b7c2600d50": {
   "status": "in",
-  "why": "2+ Redwood authors"
+  "why": "Claude's call"
  },
  "744676ee2cd5d73cd3125f1eebc2373868c6c2e7": {
   "status": "out",
@@ -381,7 +405,7 @@
  },
  "0380271e23c5a3348f9f8ad1906b692b22f8b75e": {
   "status": "in",
-  "why": "2+ Redwood authors"
+  "why": "Claude's call"
  },
  "4f5d077014c468de409301c0f34eaf26500c6740": {
   "status": "in",
@@ -392,6 +416,10 @@
   "why": "Claude's call"
  },
  "481e22ae9044fccca6bdb35a6d7278499e296a0b": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "a0f5e1f1e2ebe949547596c30b7c0d8a1c96a9ed": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
@@ -427,7 +455,7 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "545f6a688ee2b1fedaeb234ca52f282b71a87751": {
+ "ba99500681070a51e664f729e9aac972f85cac75": {
   "status": "in",
   "why": "Claude's call"
  },
@@ -571,10 +599,6 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "a0f5e1f1e2ebe949547596c30b7c0d8a1c96a9ed": {
-  "status": "in",
-  "why": "2+ Redwood authors"
- },
  "f149038501f07350abfef62c14ffb981e8a3aa59": {
   "status": "in",
   "why": "2+ Redwood authors"
@@ -583,9 +607,9 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "7cc88a1a904e8bb6edc1123c0800d1c5a0ea435d": {
+ "a6e1d0aa95b7504fbbf3c71b419801306ebacd15": {
   "status": "in",
-  "why": "2+ Redwood authors"
+  "why": "Claude's call"
  },
  "b69e3f27a35d4328caa8eea8135458ced7558c53": {
   "status": "in",
@@ -683,7 +707,11 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "4b6245e2ce2f9581d27ce1ea8043940e72e2541f": {
+ "8c8f62ac2b22fefe837ae353f9cd8807be58e8ef": {
+  "status": "in",
+  "why": "2+ Redwood authors"
+ },
+ "3918b47bcc59577a825a70c341cbbecd2ff32f4e": {
   "status": "in",
   "why": "2+ Redwood authors"
  },
@@ -875,10 +903,6 @@
   "status": "in",
   "why": "2+ Redwood authors"
  },
- "fa59560c1d82b0b37b5b08b504c23e8526605713": {
-  "status": "in",
-  "why": "2+ Redwood authors"
- },
  "d9cbdff63dd970c846fa19cf4169685815629f6d": {
   "status": "in",
   "why": "2+ Redwood authors"
@@ -902,9 +926,5 @@
  "00b0644abb7bd23a9a8a68332fabd5f96faad5f1": {
   "status": "out",
   "why": "2011 PRL paper (arXiv copy posted 2020), before the window"
- },
- "f45d0cfb753b48f86b69950076efb3a252cb811e": {
-  "status": "out",
-  "why": "published 2009, before the 10-year window"
  }
 }
