@@ -1,4 +1,4 @@
-"""Runs ON A NODE (CPU is plenty): SPECTER2 embeddings for papers in a JSONL file.
+"""Runs on CPU, on the Redwood server or a node (embed.py calls it): SPECTER2 embeddings for papers in a JSONL file.
 
     .venv/bin/python specter2_node.py in.jsonl out.npy     # each line: {"title": ..., "abstract": ...}
 
@@ -6,6 +6,7 @@ Uses allenai/specter2_base with the "proximity" adapter (allenai/specter2), the 
 papers, on title [SEP] abstract, CLS vector. Rows of out.npy follow the input lines.
 """
 import json
+import os
 import sys
 
 import numpy as np
@@ -21,7 +22,7 @@ model.load_adapter("allenai/specter2", source="hf", load_as="specter2", set_acti
 # The load prints "none are activated" anyway; output matches S2's published specter_v2 vectors (median cosine 1.000).
 model.set_active_adapters("specter2")
 model.eval()
-torch.set_num_threads(32)
+torch.set_num_threads(min(32, os.cpu_count() or 1))
 out = []
 with torch.no_grad():
     for i in range(0, len(rows), 16):

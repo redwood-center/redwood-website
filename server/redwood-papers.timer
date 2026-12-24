@@ -1,0 +1,10 @@
+# Runs redwood-papers.service on the 1st of each month (or at the next boot, if the server was off then).
+[Unit]
+Description=Monthly Redwood paper update
+
+[Timer]
+OnCalendar=*-*-01 09:00 America/Los_Angeles
+Persistent=true
+
+[Install]
+WantedBy=timers.target

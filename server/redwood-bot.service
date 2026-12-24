@@ -1,0 +1,19 @@
+# systemd unit for the Slack bot on the Redwood server (README.md). setup.sh installs it in /etc/systemd/system/.
+[Unit]
+Description=Redwood website Slack bot
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=redwood
+WorkingDirectory=/home/redwood/redwood-website/bot
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/node --env-file=.env src/main.ts
+StandardOutput=append:/home/redwood/redwood-website/bot/state/bot.log
+StandardError=append:/home/redwood/redwood-website/bot/state/bot.log
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

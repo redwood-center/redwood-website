@@ -1,8 +1,9 @@
 """Step 4: embed every paper (title + abstract) with two models, for the paper map.
 
 - OpenAI text-embedding-3-large (API; OPENAI_API_KEY, which lives in ~/.zshrc).
-- SPECTER2 (Allen AI's scientific-paper model), run on a node so its ~0.5 GB of weights stay off the laptop:
-  the texts go to node-003, scripts/papers/specter2_node.py embeds them on CPU, the vectors come back.
+- SPECTER2 (Allen AI's scientific-paper model), embedded on CPU by scripts/papers/specter2_node.py. On the Redwood
+  server (server/README.md) that runs right there, with the Python in SPECTER2_PYTHON. Without SPECTER2_PYTHON (on
+  a laptop, to keep the ~0.5 GB of weights off it) the texts go to node-003 and the vectors come back.
 
 Embeddings are cached by text hash in papers-db/emb/<model>.npz, so reruns only embed new or changed papers.
     python3 embed.py [openai|specter2 ...]
@@ -12,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -21,6 +23,7 @@ EMB = os.path.join(DB, "emb")
 NODE = "node-003"
 RSSH = os.path.expanduser("~/Projects/research-infra/scripts/rssh")
 REMOTE = "redwood-papers-embed"
+LOCAL_PYTHON = os.environ.get("SPECTER2_PYTHON")
 
 
 def texts():
@@ -60,10 +63,14 @@ def embed_openai(todo):
 
 
 def embed_specter2(todo):
+    if LOCAL_PYTHON:
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = os.path.join(d, "todo.jsonl"), os.path.join(d, "out.npy")
+            write_todo(todo, src)
+            subprocess.run([LOCAL_PYTHON, os.path.join(HERE, "specter2_node.py"), src, dst], check=True)
+            return list(np.load(dst))
     tmp = os.path.join(EMB, "specter2-todo.jsonl")
-    with open(tmp, "w") as f:
-        for t in todo:
-            f.write(json.dumps({"title": t["title"], "abstract": t["abstract"]}) + "\n")
+    write_todo(todo, tmp)
     host = f"host@{NODE}"
     subprocess.run(["scp", "-q", tmp, os.path.join(HERE, "specter2_node.py"), f"{host}:{REMOTE}/"], check=True)
     subprocess.run([RSSH, "-t", "1800", f"22:{NODE}",
@@ -71,6 +78,12 @@ def embed_specter2(todo):
     out = os.path.join(EMB, "specter2-out.npy")
     subprocess.run(["scp", "-q", f"{host}:{REMOTE}/specter2-out.npy", out], check=True)
     return list(np.load(out))
+
+
+def write_todo(todo, path):
+    with open(path, "w") as f:
+        for t in todo:
+            f.write(json.dumps({"title": t["title"], "abstract": t["abstract"]}) + "\n")
 
 
 def main():

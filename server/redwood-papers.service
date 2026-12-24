@@ -1,0 +1,13 @@
+# The monthly paper update (scripts/papers/update.sh), started by redwood-papers.timer. setup.sh installs both.
+# Log: journalctl -u redwood-papers. Run it now: sudo systemctl start redwood-papers
+[Unit]
+Description=Redwood website monthly paper update
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=redwood
+WorkingDirectory=/home/redwood/redwood-website
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/redwood/redwood-website/scripts/papers/update.sh
